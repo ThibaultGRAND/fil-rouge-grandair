@@ -72,6 +72,13 @@ h2 {
     border-radius: 30px;
     font-weight: bold;
     font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pill:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
 }
 
 .pill-orange {
@@ -158,7 +165,7 @@ nav {
     gap: 12px;
 }
 
-/* Décor du paysage */
+/* DECOR DU PAYSAGE */
 
 .hill {
     position: absolute;
@@ -321,7 +328,7 @@ nav {
     text-align: center;
 }
 
-/* ACCÈS */
+/* ACCES */
 
 #acces {
     background: var(--orange);
@@ -399,7 +406,7 @@ nav {
     line-height: 1.6;
 }
 
-/* NEWSLETTER */
+/* PARTENAIRES */
 
 #newsletter {
     background: var(--bleu-ciel);
@@ -459,6 +466,7 @@ footer h3 {
 /* RESPONSIVE */
 
 @media (max-width: 700px) {
+
     .nav-content {
         flex-direction: column;
     }
@@ -506,33 +514,45 @@ footer h3 {
         padding: 25px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
 <!-- NAVIGATION -->
+
 <nav>
     <div class="container nav-content">
-        <a href="#accueil" class="logo">GRAND AIR 2027</a>
+
+        <a href="#accueil" class="logo">
+            GRAND AIR 2027
+        </a>
 
         <div class="nav-links">
             <a href="#samedi">Programme</a>
             <a href="#dimanche">Dimanche</a>
             <a href="#acces">Accès</a>
-            <a href="#billetterie" class="pill pill-orange">Billetterie</a>
+            <a href="#billetterie" class="pill pill-orange">
+                Billetterie
+            </a>
         </div>
+
     </div>
 </nav>
 
 
 <!-- ACCUEIL -->
+
 <section id="accueil">
+
     <div class="container hero-content">
 
         <h1>Prenez l'air.</h1>
 
-        <div class="hero-date">29 et 30 mai 2027</div>
+        <div class="hero-date">
+            29 et 30 mai 2027
+        </div>
 
         <p>
             Musique, création, nature : deux jours pour se retrouver,
@@ -545,6 +565,7 @@ footer h3 {
         </p>
 
         <div class="hero-buttons">
+
             <a href="#billetterie" class="pill pill-orange">
                 Prendre ses billets
             </a>
@@ -552,78 +573,115 @@ footer h3 {
             <a href="#samedi" class="pill pill-outline">
                 Le programme
             </a>
+
         </div>
+
     </div>
 
     <div class="windsock">🚩</div>
     <div class="hill"></div>
+
 </section>
 
 
 <!-- SAMEDI 29 MAI -->
+
 <section id="samedi">
+
     <div class="container">
 
         <h2>Deux jours, deux ambiances</h2>
 
         <div class="intro">
-            <h3 style="color: var(--rose);">Samedi 29 mai</h3>
+
+            <h3 style="color: var(--rose);">
+                Samedi 29 mai
+            </h3>
+
             <p>
                 Un après-midi de découvertes, suivi d'une soirée musicale.
             </p>
+
         </div>
 
         <div class="program-grid">
 
             <article class="program-card">
+
                 <div class="image-placeholder">
                     Photo du marché des créateurs
                 </div>
 
                 <div>
+
                     <h3>14h – 19h</h3>
+
                     <p>
                         Marché de créateurs locaux<br>
                         Rencontres et découvertes<br>
                         Animations et convivialité
                     </p>
+
                     <strong>Gratuit</strong>
+
                 </div>
+
             </article>
 
+
             <article class="program-card">
+
                 <div class="image-placeholder">
                     Photo ou visuel des concerts
                 </div>
 
                 <div>
+
                     <h3>19h – [heure de fin]</h3>
+
                     <p>
                         Soirée concerts<br>
                         Plusieurs artistes sur scène<br>
                         Une soirée festive à partager !
                     </p>
 
-                    <strong>12 € en prévente / 15 € sur place</strong>
+                    <strong>
+                        12 € en prévente / 15 € sur place
+                    </strong>
 
                     <p style="margin-top: 15px;">
-                        <a href="#billetterie" class="pill pill-rose">
+
+                        <a
+                            href="https://www.helloasso-sandbox.com/associations/eeminotaure/evenements/soiree-concerts"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="pill pill-rose">
+
                             Réserver sa place
+
                         </a>
+
                     </p>
+
                 </div>
+
             </article>
 
         </div>
+
     </div>
+
 </section>
 
 
 <!-- DIMANCHE 30 MAI -->
+
 <section id="dimanche">
+
     <div class="container sunday-grid">
 
         <div>
+
             <h2>Dimanche 30 mai</h2>
 
             <h3>10h – 17h · Gratuit</h3>
@@ -644,6 +702,7 @@ footer h3 {
             <p style="margin-top: 20px;">
                 <strong>Entrée libre et gratuite.</strong>
             </p>
+
         </div>
 
         <div class="sunday-image">
@@ -651,11 +710,14 @@ footer h3 {
         </div>
 
     </div>
+
 </section>
 
 
 <!-- ARTISTES -->
+
 <section id="artistes">
+
     <div class="container">
 
         <h2>5 groupes à l'affiche</h2>
@@ -695,23 +757,33 @@ footer h3 {
         </div>
 
         <p style="margin-top: 25px;">
+
             <a href="#billetterie" class="pill pill-outline">
                 Voir la billetterie
             </a>
+
         </p>
 
     </div>
+
 </section>
 
 
-<!-- BILLETTERIE -->
+<!-- BILLETTERIE HELLOASSO -->
+
 <section id="billetterie">
+
     <div class="container">
 
         <div class="ticket-box">
 
             <div>
-                <p><strong>Samedi 29 mai · Soirée concerts</strong></p>
+
+                <p>
+                    <strong>
+                        Samedi 29 mai · Soirée concerts
+                    </strong>
+                </p>
 
                 <div class="ticket-price">
                     12 € en prévente
@@ -724,63 +796,74 @@ footer h3 {
                 </p>
 
                 <p>
-                    <strong>Réservez votre place en ligne !</strong>
+                    <strong>
+                        Réservez votre place en ligne !
+                    </strong>
                 </p>
 
                 <!--
-                =====================================================
-                BILLETTERIE HELLOASSO : LIEN A AJOUTER PLUS TARD
-                =====================================================
+                BILLETTERIE HELLOASSO
 
-                La billetterie HelloAsso n'est pas encore ouverte.
+                Environnement : SANDBOX (TEST)
+                Association : eeminotaure
+                Type : Event
+                Formulaire : soiree-concerts
 
-                Lorsque la vente sera prête :
-
-                1. Créer l'événement et les tarifs sur HelloAsso.
-                2. Récupérer le lien public de la billetterie.
-                3. Remplacer le bouton provisoire ci-dessous par :
-
-                <a href="COLLER_ICI_LE_LIEN_HELLOASSO"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="pill pill-rose">
-                   Acheter mon billet
-                </a>
-
-                Remplacer uniquement COLLER_ICI_LE_LIEN_HELLOASSO
-                par le véritable lien fourni par HelloAsso.
-
-                Le lien doit commencer par https://www.helloasso.com/
-
-                Ne pas inventer de lien et ne pas supprimer les guillemets.
-                =====================================================
+                Ce lien sert uniquement aux essais.
+                Il faudra le remplacer par le lien de production
+                avant l'ouverture officielle de la billetterie.
                 -->
 
-                <span class="pill pill-rose">
-                    Billetterie bientôt disponible
-                </span>
+                <a
+                    href="https://www.helloasso-sandbox.com/associations/eeminotaure/evenements/soiree-concerts"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pill pill-rose">
+
+                    Acheter mon billet
+
+                </a>
 
             </div>
 
+
             <div class="ticket-info">
-                <h3>Préparez votre venue !</h3>
+
+                <h3>Réservez votre soirée !</h3>
+
                 <p>
-                    La réservation en ligne sera disponible
-                    prochainement.
+                    Retrouvez les artistes du Festival Grand Air
+                    le samedi 29 mai 2027.
                 </p>
+
                 <p>
-                    Retrouvez ici le lien vers la billetterie
-                    officielle HelloAsso dès son ouverture.
+                    <strong>12 € en prévente</strong><br>
+                    15 € sur place.
                 </p>
+
+                <a
+                    href="https://www.helloasso-sandbox.com/associations/eeminotaure/evenements/soiree-concerts"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pill pill-rose">
+
+                    Accéder à la billetterie
+
+                </a>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 
-<!-- ACCÈS -->
+<!-- ACCES -->
+
 <section id="acces">
+
     <div class="container">
 
         <h2>Moitié tram, moitié vélo</h2>
@@ -794,25 +877,36 @@ footer h3 {
             <div class="access-list">
 
                 <article class="access-item">
+
                     <h3>🚋 Tram</h3>
+
                     <p>
                         [Indiquer la ligne et l'arrêt les plus proches.]
                     </p>
+
                 </article>
 
+
                 <article class="access-item">
+
                     <h3>🚲 Vélo</h3>
+
                     <p>
                         [Indiquer les pistes cyclables et les
                         stationnements disponibles.]
                     </p>
+
                 </article>
 
+
                 <article class="access-item">
+
                     <h3>🚶 À pied</h3>
+
                     <p>
                         [Indiquer les accès piétons.]
                     </p>
+
                 </article>
 
                 <p>
@@ -822,17 +916,22 @@ footer h3 {
 
             </div>
 
+
             <div class="map-placeholder">
                 Emplacement de la carte et du plan d'accès
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 
-<!-- ENGAGEMENTS ÉCOLOGIQUES -->
+<!-- ENGAGEMENTS ECOLOGIQUES -->
+
 <section id="engagements">
+
     <div class="container">
 
         <h2>Le parc reste propre</h2>
@@ -845,39 +944,142 @@ footer h3 {
         <div class="commitments">
 
             <article class="commitment">
+
                 <div class="icon">♻️</div>
+
                 <h3>Réduire les déchets</h3>
+
                 <p>
                     Favoriser le tri et limiter les déchets
                     pendant le festival.
                 </p>
+
             </article>
 
+
             <article class="commitment">
+
                 <div class="icon">🌱</div>
+
                 <h3>Valoriser le local</h3>
+
                 <p>
                     Mettre en avant les acteurs, créateurs
                     et partenaires du territoire.
                 </p>
+
             </article>
 
+
             <article class="commitment">
+
                 <div class="icon">🚲</div>
+
                 <h3>Privilégier les mobilités douces</h3>
+
                 <p>
                     Encourager les déplacements à pied,
                     à vélo et en transports en commun.
                 </p>
+
             </article>
 
         </div>
+
     </div>
+
 </section>
 
+
+<!-- PARTENAIRES -->
+
+<section id="newsletter">
+
+    <div class="container">
+
+        <h2>Ils font souffler Grand Air</h2>
+
+        <p>
+            Nos partenaires et soutiens.
+        </p>
+
+        <div class="newsletter-box">
+
+            <div class="newsletter-grid">
+
+                <a href="#">Partenaire 1</a>
+                <a href="#">Partenaire 2</a>
+                <a href="#">Partenaire 3</a>
+                <a href="#">Partenaire 4</a>
+                <a href="#">Partenaire 5</a>
+                <a href="#">Partenaire 6</a>
+                <a href="#">Partenaire 7</a>
+                <a href="#">Partenaire 8</a>
+                <a href="#">Partenaire 9</a>
+                <a href="#">Partenaire 10</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
 <!-- PIED DE PAGE -->
+
 <footer>
-    
+
+    <div class="container footer-grid">
+
+        <div>
+
+            <h3>Festival Grand Air 2027</h3>
+
+            <p>
+                29 et 30 mai 2027<br>
+                Organisé par l'association Les Pieds sur Terre.
+            </p>
+
+            <p>
+                Deux jours, deux ambiances !
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Découvrir</h3>
+
+            <p>
+                <a href="#samedi">Le programme</a>
+            </p>
+
+            <p>
+                <a href="#artistes">Les artistes</a>
+            </p>
+
+            <p>
+                <a href="#acces">Venir au festival</a>
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Nous contacter</h3>
+
+            <p>[Adresse e-mail de l'association]</p>
+            <p>[Lien Instagram]</p>
+            <p>[Mentions légales]</p>
+
+        </div>
+
+    </div>
+
 </footer>
 
 </body>
