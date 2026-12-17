@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festival Grand Air 2027</title>
+
+<style>
+:root {
+    --bleu-ciel: #9bd8f7;
+    --bleu-nuit: #191442;
+    --vert: #14734f;
+    --rose: #f5a8ca;
+    --orange: #ff501c;
+    --blanc: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--bleu-nuit);
+    background: var(--bleu-nuit);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 65px 0;
+    position: relative;
+    border-bottom: 5px solid var(--blanc);
+}
+
+h1, h2, h3 {
+    font-weight: 900;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    margin-bottom: 12px;
+}
+
+.intro {
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.pill {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.pill-orange {
+    background: var(--orange);
+    color: white;
+}
+
+.pill-rose {
+    background: var(--rose);
+    color: var(--bleu-nuit);
+}
+
+.pill-outline {
+    border: 1px solid currentColor;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: var(--bleu-ciel);
+    padding: 18px 0;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.1rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* ACCUEIL */
+
+#accueil {
+    background: var(--bleu-ciel);
+    min-height: 430px;
+    overflow: hidden;
+    padding-top: 65px;
+    padding-bottom: 110px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 0.95;
+    margin-bottom: 15px;
+}
+
+.hero-date {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Décor du paysage */
+
+.hill {
+    position: absolute;
+    bottom: 0;
+    left: -5%;
+    width: 110%;
+    height: 100px;
+    background: var(--vert);
+    border-radius: 50% 50% 0 0;
+}
+
+.windsock {
+    position: absolute;
+    right: 15%;
+    bottom: 75px;
+    font-size: 4rem;
+    transform: rotate(12deg);
+}
+
+/* SAMEDI */
+
+#samedi {
+    background: var(--bleu-nuit);
+    color: white;
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.program-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.image-placeholder {
+    background: var(--rose);
+    color: var(--bleu-nuit);
+    min-height: 190px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.program-card h3 {
+    font-size: 1.2rem;
+    color: var(--rose);
+}
+
+.program-card p {
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* DIMANCHE */
+
+#dimanche {
+    background: var(--vert);
+    color: white;
+}
+
+.sunday-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.sunday-list {
+    padding-left: 20px;
+    line-height: 2;
+}
+
+.sunday-image {
+    background: var(--bleu-ciel);
+    color: var(--bleu-nuit);
+    min-height: 230px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ARTISTES */
+
+#artistes {
+    background: var(--bleu-nuit);
+    color: white;
+}
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.artist-card {
+    background: var(--rose);
+    color: var(--bleu-nuit);
+    border-radius: 12px;
+    min-height: 125px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.artist-card h3 {
+    font-size: 1rem;
+}
+
+.artist-card p {
+    font-size: 0.8rem;
+}
+
+/* BILLETTERIE */
+
+#billetterie {
+    background: var(--rose);
+    color: var(--bleu-nuit);
+}
+
+.ticket-box {
+    background: var(--bleu-nuit);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.ticket-price {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 12px 0;
+}
+
+.ticket-box p {
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.ticket-info {
+    border: 1px solid var(--rose);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* ACCÈS */
+
+#acces {
+    background: var(--orange);
+    color: var(--bleu-nuit);
+}
+
+.access-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.access-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.access-item {
+    background: white;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.access-item h3 {
+    margin-bottom: 5px;
+}
+
+.access-item p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.map-placeholder {
+    background: white;
+    border-radius: 12px;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ENGAGEMENTS */
+
+#engagements {
+    background: white;
+    color: var(--bleu-nuit);
+}
+
+.commitments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.commitment {
+    padding: 10px;
+}
+
+.commitment .icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.commitment h3 {
+    margin-bottom: 8px;
+}
+
+.commitment p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* NEWSLETTER */
+
+#newsletter {
+    background: var(--bleu-ciel);
+    color: var(--bleu-nuit);
+    text-align: center;
+}
+
+.newsletter-box {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.newsletter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.newsletter-grid a {
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    padding: 15px 5px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.newsletter-grid a:hover {
+    background: var(--rose);
+}
+
+/* PIED DE PAGE */
+
+footer {
+    background: var(--bleu-nuit);
+    color: white;
+    padding: 35px 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 25px;
+}
+
+footer p, footer a {
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+footer h3 {
+    margin-bottom: 10px;
+    color: var(--rose);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .nav-content {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .program-grid,
+    .sunday-grid,
+    .ticket-box,
+    .access-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .artist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .commitments {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #accueil {
+        min-height: 430px;
+    }
+
+    .windsock {
+        right: 5%;
+        bottom: 75px;
+        font-size: 3rem;
+    }
+
+    .ticket-box {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="container nav-content">
+        <a href="#accueil" class="logo">GRAND AIR 2027</a>
+
+        <div class="nav-links">
+            <a href="#samedi">Programme</a>
+            <a href="#dimanche">Dimanche</a>
+            <a href="#acces">Accès</a>
+            <a href="#billetterie" class="pill pill-orange">Billetterie</a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ACCUEIL -->
+<section id="accueil">
+    <div class="container hero-content">
+
+        <h1>Prenez l'air.</h1>
+
+        <div class="hero-date">29 et 30 mai 2027</div>
+
+        <p>
+            Musique, création, nature : deux jours pour se retrouver,
+            découvrir et profiter du plein air !
+        </p>
+
+        <p>
+            Le Festival Grand Air vous donne rendez-vous pour un
+            week-end festif et convivial.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#billetterie" class="pill pill-orange">
+                Prendre ses billets
+            </a>
+
+            <a href="#samedi" class="pill pill-outline">
+                Le programme
+            </a>
+        </div>
+    </div>
+
+    <div class="windsock">🚩</div>
+    <div class="hill"></div>
+</section>
+
+
+<!-- SAMEDI 29 MAI -->
+<section id="samedi">
+    <div class="container">
+
+        <h2>Deux jours, deux ambiances</h2>
+
+        <div class="intro">
+            <h3 style="color: var(--rose);">Samedi 29 mai</h3>
+            <p>
+                Un après-midi de découvertes, suivi d'une soirée musicale.
+            </p>
+        </div>
+
+        <div class="program-grid">
+
+            <article class="program-card">
+                <div class="image-placeholder">
+                    Photo du marché des créateurs
+                </div>
+
+                <div>
+                    <h3>14h – 19h</h3>
+                    <p>
+                        Marché de créateurs locaux<br>
+                        Rencontres et découvertes<br>
+                        Animations et convivialité
+                    </p>
+                    <strong>Gratuit</strong>
+                </div>
+            </article>
+
+            <article class="program-card">
+                <div class="image-placeholder">
+                    Photo ou visuel des concerts
+                </div>
+
+                <div>
+                    <h3>19h – [heure de fin]</h3>
+                    <p>
+                        Soirée concerts<br>
+                        Plusieurs artistes sur scène<br>
+                        Une soirée festive à partager !
+                    </p>
+
+                    <strong>12 € en prévente / 15 € sur place</strong>
+
+                    <p style="margin-top: 15px;">
+                        <a href="#billetterie" class="pill pill-rose">
+                            Réserver sa place
+                        </a>
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- DIMANCHE 30 MAI -->
+<section id="dimanche">
+    <div class="container sunday-grid">
+
+        <div>
+            <h2>Dimanche 30 mai</h2>
+
+            <h3>10h – 17h · Gratuit</h3>
+
+            <p class="intro">
+                Une journée familiale pour profiter du festival
+                à son rythme.
+            </p>
+
+            <ul class="sunday-list">
+                <li>Jeux</li>
+                <li>Ateliers créatifs</li>
+                <li>Animations</li>
+                <li>Découvertes</li>
+                <li>Temps de partage</li>
+            </ul>
+
+            <p style="margin-top: 20px;">
+                <strong>Entrée libre et gratuite.</strong>
+            </p>
+        </div>
+
+        <div class="sunday-image">
+            Photo des animations familiales
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ARTISTES -->
+<section id="artistes">
+    <div class="container">
+
+        <h2>5 groupes à l'affiche</h2>
+
+        <p class="intro">
+            Une programmation musicale à découvrir pendant
+            la soirée du samedi.
+        </p>
+
+        <div class="artist-grid">
+
+            <article class="artist-card">
+                <h3>Groupe 1</h3>
+                <p>Nom de l'artiste</p>
+            </article>
+
+            <article class="artist-card">
+                <h3>Groupe 2</h3>
+                <p>Nom de l'artiste</p>
+            </article>
+
+            <article class="artist-card">
+                <h3>Groupe 3</h3>
+                <p>Nom de l'artiste</p>
+            </article>
+
+            <article class="artist-card">
+                <h3>Groupe 4</h3>
+                <p>Nom de l'artiste</p>
+            </article>
+
+            <article class="artist-card">
+                <h3>Groupe 5</h3>
+                <p>Nom de l'artiste</p>
+            </article>
+
+        </div>
+
+        <p style="margin-top: 25px;">
+            <a href="#billetterie" class="pill pill-outline">
+                Voir la billetterie
+            </a>
+        </p>
+
+    </div>
+</section>
+
+
+<!-- BILLETTERIE -->
+<section id="billetterie">
+    <div class="container">
+
+        <div class="ticket-box">
+
+            <div>
+                <p><strong>Samedi 29 mai · Soirée concerts</strong></p>
+
+                <div class="ticket-price">
+                    12 € en prévente
+                </div>
+
+                <p>
+                    15 € sur place.<br>
+                    Places disponibles dans la limite de la capacité
+                    d'accueil.
+                </p>
+
+                <p>
+                    <strong>Réservez votre place en ligne !</strong>
+                </p>
+
+                <!--
+                =====================================================
+                BILLETTERIE HELLOASSO : LIEN A AJOUTER PLUS TARD
+                =====================================================
+
+                La billetterie HelloAsso n'est pas encore ouverte.
+
+                Lorsque la vente sera prête :
+
+                1. Créer l'événement et les tarifs sur HelloAsso.
+                2. Récupérer le lien public de la billetterie.
+                3. Remplacer le bouton provisoire ci-dessous par :
+
+                <a href="COLLER_ICI_LE_LIEN_HELLOASSO"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="pill pill-rose">
+                   Acheter mon billet
+                </a>
+
+                Remplacer uniquement COLLER_ICI_LE_LIEN_HELLOASSO
+                par le véritable lien fourni par HelloAsso.
+
+                Le lien doit commencer par https://www.helloasso.com/
+
+                Ne pas inventer de lien et ne pas supprimer les guillemets.
+                =====================================================
+                -->
+
+                <span class="pill pill-rose">
+                    Billetterie bientôt disponible
+                </span>
+
+            </div>
+
+            <div class="ticket-info">
+                <h3>Préparez votre venue !</h3>
+                <p>
+                    La réservation en ligne sera disponible
+                    prochainement.
+                </p>
+                <p>
+                    Retrouvez ici le lien vers la billetterie
+                    officielle HelloAsso dès son ouverture.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ACCÈS -->
+<section id="acces">
+    <div class="container">
+
+        <h2>Moitié tram, moitié vélo</h2>
+
+        <p class="intro">
+            Venez au festival en privilégiant les mobilités douces !
+        </p>
+
+        <div class="access-grid">
+
+            <div class="access-list">
+
+                <article class="access-item">
+                    <h3>🚋 Tram</h3>
+                    <p>
+                        [Indiquer la ligne et l'arrêt les plus proches.]
+                    </p>
+                </article>
+
+                <article class="access-item">
+                    <h3>🚲 Vélo</h3>
+                    <p>
+                        [Indiquer les pistes cyclables et les
+                        stationnements disponibles.]
+                    </p>
+                </article>
+
+                <article class="access-item">
+                    <h3>🚶 À pied</h3>
+                    <p>
+                        [Indiquer les accès piétons.]
+                    </p>
+                </article>
+
+                <p>
+                    Pensez au covoiturage pour limiter
+                    l'impact de vos déplacements !
+                </p>
+
+            </div>
+
+            <div class="map-placeholder">
+                Emplacement de la carte et du plan d'accès
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ENGAGEMENTS ÉCOLOGIQUES -->
+<section id="engagements">
+    <div class="container">
+
+        <h2>Le parc reste propre</h2>
+
+        <p class="intro">
+            Un festival convivial, attentif à son environnement
+            et à son territoire.
+        </p>
+
+        <div class="commitments">
+
+            <article class="commitment">
+                <div class="icon">♻️</div>
+                <h3>Réduire les déchets</h3>
+                <p>
+                    Favoriser le tri et limiter les déchets
+                    pendant le festival.
+                </p>
+            </article>
+
+            <article class="commitment">
+                <div class="icon">🌱</div>
+                <h3>Valoriser le local</h3>
+                <p>
+                    Mettre en avant les acteurs, créateurs
+                    et partenaires du territoire.
+                </p>
+            </article>
+
+            <article class="commitment">
+                <div class="icon">🚲</div>
+                <h3>Privilégier les mobilités douces</h3>
+                <p>
+                    Encourager les déplacements à pied,
+                    à vélo et en transports en commun.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PIED DE PAGE -->
+<footer>
+    
+</footer>
+
+</body>
+</html>
