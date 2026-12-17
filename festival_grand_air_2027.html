@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festival Grand Air 2027</title>
+
+<!-- Police ronde : Fredoka pour les titres, Nunito pour les textes.
+     Une connexion Internet est nécessaire pour charger Google Fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --sky: #9bd8f7;
+    --navy: #191442;
+    --green: #14734f;
+    --pink: #f5a8ca;
+    --orange: #ff501c;
+    --white: #fff;
+    --ink: #191442;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: #e9e9e9;
+    color: var(--ink);
+    font-family: "Nunito", Arial, sans-serif;
+    font-size: 15px;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+
+.site {
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 0 24px rgba(0,0,0,.12);
+}
+.wrap {
+    width: min(100% - 88px, 1010px);
+    margin: 0 auto;
+}
+h1, h2, h3, .brand, .nav a, .button, .small-label {
+    font-family: "Fredoka", "Nunito", Arial, sans-serif;
+}
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-weight: 700; letter-spacing: -.5px; }
+h2 { font-size: clamp(29px, 4vw, 43px); line-height: 1.05; margin-bottom: 8px; }
+h3 { font-size: 20px; line-height: 1.1; margin-bottom: 8px; }
+p { line-height: 1.45; }
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1.5px solid var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform .18s ease, filter .18s ease;
+}
+.button:hover { transform: translateY(-2px); filter: brightness(.97); }
+.button-orange { background: var(--orange); color: var(--navy); border-color: var(--orange); }
+.button-pink { background: var(--pink); color: var(--navy); border-color: var(--pink); }
+.button-light { background: transparent; color: var(--navy); }
+.button-white { background: var(--white); color: var(--navy); border-color: #b7b2c9; }
+.section { position: relative; }
+.wave {
+    display: block;
+    width: 100%;
+    height: 17px;
+    margin-top: -1px;
+}
+.wave path { fill: none; stroke: var(--white); stroke-width: 5; }
+.wave .pink-line { stroke: var(--pink); stroke-width: 2; }
+
+/* Navigation */
+.topbar { background: var(--sky); padding: 19px 0 12px; }
+.nav-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.brand {
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(25,20,66,.45);
+    border-radius: 5px;
+    padding: 5px 9px;
+}
+.nav { display: flex; align-items: center; gap: 23px; }
+.nav a { font-size: 11px; font-weight: 600; }
+.nav .button { min-height: 30px; padding: 5px 15px; }
+
+/* Hero */
+.hero {
+    background: var(--sky);
+    min-height: 350px;
+    padding: 40px 0 85px;
+    position: relative;
+    overflow: hidden;
+}
+.hero-copy { position: relative; z-index: 2; max-width: 520px; }
+.hero h1 { font-size: clamp(43px, 6vw, 66px); line-height: .95; margin: 0 0 5px; }
+.hero-date { font: 700 24px/1.1 "Fredoka", sans-serif; margin-bottom: 12px; }
+.hero p { max-width: 420px; font-size: 13px; margin-bottom: 8px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 17px; }
+.hero-hill {
+    position: absolute;
+    z-index: 1;
+    left: -4%;
+    bottom: 0;
+    width: 108%;
+    height: 86px;
+    background: var(--green);
+    border-radius: 52% 48% 0 0 / 44% 40% 0 0;
+}
+.windsock-hero {
+    position: absolute;
+    z-index: 2;
+    width: 250px;
+    height: 160px;
+    right: 7%;
+    bottom: 36px;
+}
+
+/* Saturday */
+.saturday { background: var(--navy); color: var(--white); padding: 48px 0 50px; }
+.saturday h2 { font-size: 34px; }
+.section-subtitle { color: var(--pink); font: 600 23px "Fredoka", sans-serif; margin: 0 0 3px; }
+.section-intro { font-size: 13px; margin-bottom: 26px; }
+.saturday-decoration { position: absolute; width: 190px; height: 100px; right: 8%; top: 24px; }
+.event-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+.event-photo {
+    height: 260px;
+    border-radius: 15px;
+    background: var(--pink);
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    text-align: center;
+    font: 600 12px "Fredoka", sans-serif;
+    overflow: hidden;
+}
+.mini-pennant { position: absolute; width: 74px; height: 25px; right: 10px; top: 9px; }
+.event-details { padding-top: 12px; }
+.event-details h3 { color: var(--pink); font-size: 21px; margin-bottom: 4px; }
+.event-details p { font-size: 13px; margin-bottom: 7px; }
+.event-details strong { font-size: 14px; }
+.event-details .button { margin-top: 9px; }
+
+/* Sunday */
+.sunday { background: var(--green); color: var(--white); padding: 48px 0 50px; }
+.sunday-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+.sunday h2 { font-size: 35px; }
+.sunday-time { font: 600 20px "Fredoka", sans-serif; margin: 0 0 12px; }
+.sunday p, .sunday li { font-size: 13px; }
+.sunday ul { padding-left: 20px; line-height: 1.8; margin: 12px 0; }
+.sunday-photo {
+    height: 245px;
+    background: var(--sky);
+    border-radius: 14px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    font: 600 12px "Fredoka", sans-serif;
+}
+.sunday-flag { position: absolute; left: 7%; bottom: -28px; width: 145px; height: 100px; }
+
+/* Artists */
+.artists { background: var(--navy); color: var(--white); padding: 48px 0 52px; }
+.artists-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.artists h2 { font-size: 34px; }
+.artist-sparkles { width: 240px; height: 95px; }
+.artist-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; margin: 20px 0 18px; }
+.artist-card {
+    background: var(--pink);
+    border-radius: 13px;
+    min-height: 135px;
+    padding: 15px 12px;
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.artist-card h3 { font-size: 16px; }
+.artist-card p { font-size: 11px; margin: 0; }
+
+/* Tickets */
+.tickets { background: var(--pink); padding: 45px 0; }
+.ticket-panel {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 17px;
+    padding: 36px 45px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+.ticket-kicker { font-size: 13px; margin-bottom: 7px; }
+.ticket-price { font: 700 clamp(38px, 5vw, 57px)/.95 "Fredoka", sans-serif; margin: 0 0 7px; }
+.ticket-secondary { color: var(--pink); font: 600 19px "Fredoka", sans-serif; margin-bottom: 8px; }
+.ticket-panel p { font-size: 12px; margin-bottom: 10px; }
+.ticket-panel .button { margin-top: 5px; }
+.ticket-windsock { width: 190px; height: 80px; display: block; margin: 0 auto 15px; }
+.ticket-note {
+    border: 1px solid rgba(245,168,202,.55);
+    border-radius: 13px;
+    min-height: 130px;
+    padding: 25px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: var(--pink);
+    font: 600 13px/1.4 "Fredoka", sans-serif;
+}
+
+/* Access */
+.access { background: var(--orange); padding: 45px 0 55px; }
+.access h2 { font-size: 36px; }
+.access-intro { font-size: 13px; margin-bottom: 20px; }
+.access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.transport-list { display: grid; gap: 9px; }
+.transport {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 12px 15px;
+    min-height: 62px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.transport svg { width: 22px; height: 22px; flex: 0 0 22px; }
+.transport h3 { font: 700 15px "Fredoka", sans-serif; margin: 0 0 2px; }
+.transport p { font-size: 11px; margin: 0; }
+.access-note { font-size: 12px; margin-top: 12px; }
+.map-box {
+    min-height: 250px;
+    background: var(--white);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    font: 600 12px "Fredoka", sans-serif;
+}
+
+/* Commitments */
+.commitments { background: var(--white); padding: 48px 0 42px; }
+.commitments h2 { font-size: 34px; }
+.commitments-intro { font-size: 13px; margin-bottom: 25px; }
+.commitment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+.commitment svg { width: 30px; height: 30px; margin-bottom: 7px; }
+.commitment h3 { font-size: 17px; }
+.commitment p { font-size: 11px; line-height: 1.45; }
+
+/* Partners */
+.partners { background: var(--sky); padding: 43px 0 50px; }
+.partners h2 { font-size: 34px; }
+.partners-intro { font-size: 13px; margin-bottom: 18px; }
+.partner-board { background: var(--white); border-radius: 15px; padding: 22px; }
+.partner-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.partner {
+    min-height: 47px;
+    border: 1px solid #bcb8c9;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font: 600 10px "Fredoka", sans-serif;
+    background: #fff;
+}
+
+/* Footer */
+footer { background: var(--navy); color: var(--white); padding: 35px 0 42px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; }
+.footer-brand { border: 1px solid rgba(255,255,255,.5); border-radius: 5px; display: inline-block; padding: 6px 10px; font: 600 11px "Fredoka", sans-serif; margin-bottom: 12px; }
+footer h3 { font-size: 14px; color: var(--pink); }
+footer p, footer a { font-size: 11px; line-height: 1.7; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+    .wrap { width: min(100% - 36px, 540px); }
+    .nav-row { flex-direction: column; gap: 12px; }
+    .nav { flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .hero { min-height: 440px; padding-top: 38px; }
+    .hero-copy { max-width: 75%; }
+    .hero h1 { font-size: 43px; }
+    .windsock-hero { width: 165px; right: -15px; bottom: 35px; }
+    .hero-hill { height: 70px; }
+    .event-grid, .sunday-grid, .ticket-panel, .access-grid { grid-template-columns: 1fr; }
+    .saturday-decoration { opacity: .35; right: -25px; }
+    .event-photo { height: 210px; }
+    .sunday-photo { height: 210px; }
+    .artist-grid { grid-template-columns: repeat(2, 1fr); }
+    .artist-card:last-child { grid-column: 1 / -1; }
+    .artists-heading { display: block; }
+    .artist-sparkles { position: absolute; right: 10px; top: 15px; width: 130px; opacity: .6; }
+    .ticket-panel { padding: 27px 23px; gap: 22px; }
+    .ticket-windsock { margin-left: auto; margin-right: 0; width: 130px; height: 55px; }
+    .commitment-grid { grid-template-columns: 1fr; gap: 20px; }
+    .partner-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid > div:first-child { grid-column: 1 / -1; }
+}
+</style>
+</head>
+
+<body>
+<div class="site">
+
+<header class="topbar">
+    <div class="wrap nav-row">
+        <a class="brand" href="#accueil">FESTIVAL GRAND AIR</a>
+        <nav class="nav" aria-label="Navigation principale">
+            <a href="#samedi">Programme</a>
+            <a href="#dimanche">Dimanche</a>
+            <a href="#artistes">Artistes</a>
+            <a class="button button-orange" href="#billetterie">Réserver ses billets</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+<section class="hero section" id="accueil">
+    <div class="wrap hero-copy">
+        <h1>Prenez l’air.</h1>
+        <div class="hero-date">29 et 30 mai 2027</div>
+        <p><strong>Musique, création, nature !</strong></p>
+        <p>Deux jours pour se retrouver, découvrir et profiter du plein air.</p>
+        <p>Un festival convivial, ouvert à toutes et tous.</p>
+        <div class="hero-actions">
+            <a class="button button-orange" href="#billetterie">Réserver ses billets</a>
+            <a class="button button-light" href="#samedi">Voir le programme</a>
+        </div>
+    </div>
+
+    <!-- Manche et voile du drapeau à vent : illustration vectorielle intégrée. -->
+    <svg class="windsock-hero" viewBox="0 0 250 160" role="img" aria-label="Manche à air orange et bleu">
+        <path d="M37 42 L37 151" stroke="#191442" stroke-width="4"/>
+        <path d="M40 43 L224 86" fill="none" stroke="#191442" stroke-width="2"/>
+        <path d="M40 43 L72 50 L66 78 L35 70 Z" fill="#ff501c" stroke="#191442" stroke-width="2"/>
+        <path d="M72 50 L105 58 L99 86 L66 78 Z" fill="#9bd8f7" stroke="#191442" stroke-width="2"/>
+        <path d="M105 58 L138 66 L132 94 L99 86 Z" fill="#ff501c" stroke="#191442" stroke-width="2"/>
+        <path d="M138 66 L171 74 L165 102 L132 94 Z" fill="#9bd8f7" stroke="#191442" stroke-width="2"/>
+        <path d="M171 74 L204 82 L198 110 L165 102 Z" fill="#ff501c" stroke="#191442" stroke-width="2"/>
+        <path d="M204 82 L230 88 L224 116 L198 110 Z" fill="#9bd8f7" stroke="#191442" stroke-width="2"/>
+    </svg>
+    <div class="hero-hill"></div>
+</section>
+<svg class="wave" viewBox="0 0 1200 17" preserveAspectRatio="none"><path d="M0 5 Q300 16 600 7 T1200 7"/><path class="pink-line" d="M0 10 Q300 17 600 11 T1200 11"/></svg>
+
+<section class="saturday section" id="samedi">
+    <svg class="saturday-decoration" viewBox="0 0 190 100" aria-hidden="true">
+        <path d="M25 10 V92" stroke="#f5a8ca" stroke-width="3"/>
+        <path d="M25 12 L175 18 L175 43 L25 37 Z" fill="#f5a8ca"/>
+        <path d="M65 14 L85 15 L85 40 L65 39 Z M125 17 L145 18 L145 42 L125 41 Z" fill="#191442"/>
+    </svg>
+    <div class="wrap">
+        <h2>Deux jours, deux ambiances</h2>
+        <div class="section-subtitle">Samedi 29 mai</div>
+        <p class="section-intro">Un après-midi de découvertes, suivi d'une soirée musicale.</p>
+
+        <div class="event-grid">
+            <article>
+                <div class="event-photo">
+                    <svg class="mini-pennant" viewBox="0 0 74 25" aria-hidden="true">
+                        <path d="M4 4 L68 12 L68 22 L4 14 Z" fill="#9bd8f7"/>
+                        <path d="M22 6 L34 8 L34 17 L22 16 Z M48 9 L59 10 L59 20 L48 18 Z" fill="#191442"/>
+                    </svg>
+                    Photo du marché des créateurs
+                </div>
+                <div class="event-details">
+                    <h3>14h – 19h</h3>
+                    <p><strong>Marché de créateurs locaux</strong><br>Rencontres et découvertes<br>Animations et convivialité</p>
+                    <strong>Gratuit</strong>
+                </div>
+            </article>
+
+            <article>
+                <div class="event-photo">
+                    <svg class="mini-pennant" viewBox="0 0 74 25" aria-hidden="true">
+                        <path d="M4 4 L68 12 L68 22 L4 14 Z" fill="#9bd8f7"/>
+                        <path d="M22 6 L34 8 L34 17 L22 16 Z M48 9 L59 10 L59 20 L48 18 Z" fill="#191442"/>
+                    </svg>
+                    Photo ou visuel des concerts
+                </div>
+                <div class="event-details">
+                    <h3>19h – [heure de fin]</h3>
+                    <p><strong>Soirée concerts</strong><br>5 groupes sur scène, découvertes musicales et ambiance festive.</p>
+                    <strong>12 € en prévente<br>15 € sur place</strong><br>
+                    <a class="button button-pink" href="#billetterie">Réserver ma place</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+<svg class="wave" viewBox="0 0 1200 17" preserveAspectRatio="none"><path d="M0 6 Q300 0 600 8 T1200 6"/></svg>
+
+<section class="sunday section" id="dimanche">
+    <div class="wrap sunday-grid">
+        <div>
+            <h2>Dimanche 30 mai</h2>
+            <div class="sunday-time">10h – 17h · Gratuit</div>
+            <p>Une journée familiale pour profiter du festival à son rythme.</p>
+            <ul>
+                <li>Jeux</li>
+                <li>Ateliers créatifs</li>
+                <li>Animations</li>
+                <li>Découvertes</li>
+                <li>Petits et grands bienvenus</li>
+            </ul>
+            <p><strong>Entrée libre et gratuite.</strong></p>
+        </div>
+        <div class="sunday-photo">
+            <svg class="mini-pennant" viewBox="0 0 74 25" aria-hidden="true">
+                <path d="M4 4 L68 12 L68 22 L4 14 Z" fill="#14734f"/>
+                <path d="M22 6 L34 8 L34 17 L22 16 Z M48 9 L59 10 L59 20 L48 18 Z" fill="#fff"/>
+            </svg>
+            Photo des animations familiales
+        </div>
+    </div>
+    <!-- Petit drapeau triangulaire vert et blanc, sur hampe. -->
+    <svg class="sunday-flag" viewBox="0 0 145 100" role="img" aria-label="Petit drapeau vert et blanc">
+        <path d="M20 24 V98" stroke="#fff" stroke-width="3"/>
+        <path d="M21 25 L122 78 L106 84 L21 39 Z" fill="#fff"/>
+        <path d="M21 25 L55 43 L40 51 L21 39 Z M70 51 L91 62 L76 70 L55 59 Z" fill="#14734f"/>
+    </svg>
+</section>
+<svg class="wave" viewBox="0 0 1200 17" preserveAspectRatio="none"><path d="M0 7 Q300 16 600 7 T1200 7"/><path class="pink-line" d="M0 12 Q300 18 600 12 T1200 12"/></svg>
+
+<section class="artists section" id="artistes">
+    <div class="wrap">
+        <div class="artists-heading">
+            <div>
+                <h2>5 groupes lyonnais</h2>
+                <p class="section-intro">Pop, électro, rock et folk : une soirée de découvertes.</p>
+            </div>
+            <svg class="artist-sparkles" viewBox="0 0 240 95" aria-hidden="true">
+                <g fill="#f5a8ca">
+                    <circle cx="30" cy="18" r="3"/><circle cx="45" cy="13" r="2"/><circle cx="60" cy="19" r="3"/>
+                    <circle cx="130" cy="10" r="3"/><circle cx="147" cy="15" r="2"/><circle cx="165" cy="9" r="3"/>
+                    <circle cx="185" cy="28" r="2"/><circle cx="205" cy="35" r="3"/><circle cx="220" cy="26" r="2"/>
+                    <circle cx="85" cy="55" r="2"/><circle cx="102" cy="66" r="3"/><circle cx="120" cy="59" r="2"/>
+                </g>
+                <g stroke="#f5a8ca" stroke-width="2"><path d="M40 42 l8 8 m0 -8 l-8 8 M175 55 l8 8 m0 -8 l-8 8 M215 65 l8 8 m0 -8 l-8 8"/></g>
+            </svg>
+        </div>
+        <div class="artist-grid">
+            <article class="artist-card"><h3>Groupe 1</h3><p>Nom de l'artiste</p></article>
+            <article class="artist-card"><h3>Groupe 2</h3><p>Nom de l'artiste</p></article>
+            <article class="artist-card"><h3>Groupe 3</h3><p>Nom de l'artiste</p></article>
+            <article class="artist-card"><h3>Groupe 4</h3><p>Nom de l'artiste</p></article>
+            <article class="artist-card"><h3>Groupe 5</h3><p>Nom de l'artiste</p></article>
+        </div>
+        <a class="button button-light" href="#billetterie">Toute la musique et la billetterie</a>
+    </div>
+</section>
+<svg class="wave" viewBox="0 0 1200 17" preserveAspectRatio="none"><path d="M0 6 Q300 0 600 8 T1200 6"/></svg>
+
+<section class="tickets section" id="billetterie">
+    <div class="wrap">
+        <div class="ticket-panel">
+            <div>
+                <p class="ticket-kicker">Samedi 29 mai · Soirée concerts</p>
+                <div class="ticket-price">12 € en<br>prévente</div>
+                <div class="ticket-secondary">15 € sur place</div>
+                <p>La soirée de musique à ne pas manquer !</p>
+
+                <!--
+                LIEN HELLOASSO DE TEST - A REMPLACER AVANT OUVERTURE.
+                Le lien ci-dessous est celui fourni dans votre code.
+                Il pointe vers helloasso-sandbox : environnement de test,
+                et non vers la billetterie publique définitive.
+
+                Quand l'événement sera publié sur HelloAsso :
+                1. Copier l'adresse publique de la billetterie.
+                2. Remplacer l'URL helloasso-sandbox ci-dessous par cette adresse.
+                3. Faire le remplacement dans les trois boutons HelloAsso
+                   (dans la partie concerts et dans cette partie billetterie).
+                Ne pas modifier le texte entre les guillemets autour de href.
+                -->
+                <a class="button button-pink"
+                   href="https://www.helloasso-sandbox.com/associations/eeminotaure/evenements/soiree-concerts"
+                   target="_blank" rel="noopener noreferrer">Prendre mes places</a>
+            </div>
+
+            <div>
+                <svg class="ticket-windsock" viewBox="0 0 190 80" role="img" aria-label="Manche à air rose et bleu nuit">
+                    <path d="M7 15 L181 37 L181 57 L7 35 Z" fill="#f5a8ca"/>
+                    <path d="M55 21 L77 24 L77 44 L55 41 Z M112 28 L134 31 L134 51 L112 48 Z M160 34 L181 37 L181 57 L160 54 Z" fill="#191442"/>
+                </svg>
+                <div class="ticket-note">
+                    Retrouvez ici la billetterie officielle<br>
+                    et réservez votre soirée en quelques clics.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<svg class="wave" viewBox="0 0 1200 17" preserveAspectRatio="none"><path d="M0 6 Q300 16 600 7 T1200 7"/></svg>
+
+<section class="access section" id="acces">
+    <div class="wrap">
+        <h2>Moitié tram, moitié vélo</h2>
+        <p class="access-intro">Pour venir au festival, privilégiez les mobilités douces !</p>
+        <div class="access-grid">
+            <div>
+                <div class="transport-list">
+                    <div class="transport">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="17" rx="4" fill="none" stroke="#191442" stroke-width="2"/><path d="M7 7h10M8 12h2m4 0h2M8 19l-2 3m10-3 2 3" stroke="#191442" stroke-width="2" stroke-linecap="round"/></svg>
+                        <div><h3>Tram</h3><p>[Ligne et arrêt les plus proches du festival.]</p></div>
+                    </div>
+                    <div class="transport">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="4" fill="none" stroke="#191442" stroke-width="2"/><circle cx="18" cy="17" r="4" fill="none" stroke="#191442" stroke-width="2"/><path d="M6 17l4-9h4l4 9m-8-9 4 9H6m4-9H7" fill="none" stroke="#191442" stroke-width="2" stroke-linejoin="round"/></svg>
+                        <div><h3>Vélo</h3><p>[Pistes cyclables et stationnements disponibles.]</p></div>
+                    </div>
+                    <div class="transport">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5c0 4 5 10 5 10s5-6 5-10a5 5 0 0 0-5-5Z" fill="none" stroke="#191442" stroke-width="2"/><circle cx="12" cy="7" r="1.5" fill="#191442"/><path d="M5 21h14" stroke="#191442" stroke-width="2" stroke-linecap="round"/></svg>
+                        <div><h3>À pied</h3><p>[Accès piétons et indications depuis les environs.]</p></div>
+                    </div>
+                </div>
+                <p class="access-note">Pensez aussi au covoiturage pour limiter l'impact de vos déplacements.</p>
+            </div>
+            <div class="map-box">Emplacement de la carte / du plan d'accès</div>
+        </div>
+    </div>
+</section>
+<svg class="wave" viewBox="0 0 1200 17" preserveAspectRatio="none"><path d="M0 7 Q300 1 600 8 T1200 7" stroke="#14734f"/><path d="M0 12 Q300 6 600 13 T1200 12" stroke="#191442"/></svg>
+
+<section class="commitments section" id="engagements">
+    <div class="wrap">
+        <h2>Le parc reste propre</h2>
+        <p class="commitments-intro">Un festival propre, engagé et proche de son territoire.</p>
+        <div class="commitment-grid">
+            <article class="commitment">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 9v14l-11 6L5 23V9Z" fill="none" stroke="#14734f" stroke-width="2"/><path d="m10 15 4 4 8-9" fill="none" stroke="#14734f" stroke-width="2.5" stroke-linecap="round"/></svg>
+                <h3>Déchets maîtrisés</h3>
+                <p>Réduire les déchets et favoriser le tri pendant le festival.</p>
+            </article>
+            <article class="commitment">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V15m0 5C5 20 5 9 5 9s11-1 11 11Zm0-4c0-10 11-11 11-11s1 11-11 11Z" fill="none" stroke="#14734f" stroke-width="2" stroke-linejoin="round"/></svg>
+                <h3>Tri des déchets</h3>
+                <p>Des solutions de tri accessibles à toutes et tous.</p>
+            </article>
+            <article class="commitment">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 17h24M8 17l4-8h8l4 8M9 17a3 3 0 1 0 6 0m3 0a3 3 0 1 0 6 0" fill="none" stroke="#14734f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h3>Produits locaux</h3>
+                <p>Mettre en avant les producteurs et acteurs du territoire.</p>
+            </article>
+        </div>
+    </div>
+</section>
+<svg class="wave" viewBox="0 0 1200 17" preserveAspectRatio="none"><path d="M0 7 Q300 14 600 7 T1200 7" stroke="#14734f"/><path d="M0 12 Q300 18 600 12 T1200 12" stroke="#191442"/></svg>
+
+<section class="partners section" id="partenaires">
+    <div class="wrap">
+        <h2>Ils font souffler Grand Air</h2>
+        <p class="partners-intro">Nos amis et partenaires.</p>
+        <div class="partner-board">
+            <div class="partner-grid">
+                <div class="partner">Partenaire 1</div><div class="partner">Partenaire 2</div>
+                <div class="partner">Partenaire 3</div><div class="partner">Partenaire 4</div>
+                <div class="partner">Partenaire 5</div><div class="partner">Partenaire 6</div>
+                <div class="partner">Partenaire 7</div><div class="partner">Partenaire 8</div>
+                <div class="partner">Partenaire 9</div><div class="partner">Partenaire 10</div>
+            </div>
+        </div>
+    </div>
+</section>
+<svg class="wave" viewBox="0 0 1200 17" preserveAspectRatio="none"><path d="M0 7 Q300 0 600 8 T1200 7"/></svg>
+</main>
+
+<footer>
+    <div class="wrap footer-grid">
+        <div>
+            <div class="footer-brand">FESTIVAL GRAND AIR</div>
+            <p>29 et 30 mai 2027<br>Organisé par l'association Les Pieds sur Terre.</p>
+        </div>
+        <div>
+            <h3>Navigation</h3>
+            <p><a href="#samedi">Programme</a><br><a href="#artistes">Artistes</a><br><a href="#acces">Accès</a></p>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>[Adresse e-mail]<br>[Instagram]<br>[Mentions légales]</p>
+        </div>
+    </div>
+</footer>
+
+</div>
+</body>
+</html>
